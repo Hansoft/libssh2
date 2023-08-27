@@ -294,7 +294,9 @@ endif()
 
 if(CRYPTO_BACKEND STREQUAL "OpenSSL" OR NOT CRYPTO_BACKEND)
 
-  find_package(OpenSSL ${SPECIFIC_CRYPTO_REQUIREMENT})
+  if(NOT OPENSSL_FOUND)
+    find_package(OpenSSL ${SPECIFIC_CRYPTO_REQUIREMENT})
+  endif()
 
   if(OPENSSL_FOUND)
     set(CRYPTO_BACKEND "OpenSSL")
@@ -350,6 +352,8 @@ if(CRYPTO_BACKEND STREQUAL "OpenSSL" OR NOT CRYPTO_BACKEND)
       list(APPEND LIBRARIES ${ZLIB_LIBRARIES})
       list(APPEND PC_REQUIRES_PRIVATE zlib)
     endif()
+  else()
+    message(FATAL_ERROR "OpenSSL not available")
   endif()
 endif()
 
